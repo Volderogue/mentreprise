@@ -1,18 +1,24 @@
+import { useEffect, useState } from 'react';
 import { Award, Shield, Users, Wrench } from 'lucide-react';
+import { loadContent, type SiteContent } from '../lib/content';
+import heroImage from '../assets/hero-image.jpg';
 
 type AboutPageProps = {
   onNavigate: (page: string) => void;
 };
 
 export default function AboutPage({ onNavigate }: AboutPageProps) {
+  const [content, setContent] = useState<SiteContent | null>(null);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  useEffect(() => {
+    loadContent().then(setContent).catch(() => {});
+  }, []);
   return (
     <div className="min-h-screen bg-gray-50">
       <section className="bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8f] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">À Propos de MAXY Travaux</h1>
-          <p className="text-xl text-gray-200 max-w-3xl">
-            Votre partenaire de confiance pour tous vos projets de construction et rénovation
-          </p>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">{content?.about.title || 'À Propos de MAXY Travaux'}</h1>
+          <p className="text-xl text-gray-200 max-w-3xl">{content?.about.tagline || 'Votre partenaire de confiance pour tous vos projets de construction et rénovation'}</p>
         </div>
       </section>
 
@@ -43,7 +49,7 @@ export default function AboutPage({ onNavigate }: AboutPageProps) {
             <div>
               <div className="rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="/WhatsApp Image 2025-08-20 à 08.49.21_1e1e9ac6.jpg"
+                  src={content?.about.image || heroImage}
                   alt="Équipe MAXY Travaux"
                   className="w-full h-auto"
                 />

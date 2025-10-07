@@ -1,34 +1,38 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle, Award, Users, Clock } from 'lucide-react';
-import { supabase, type Service, type Testimonial } from '../lib/supabase';
+import { supabase, type Testimonial } from '../lib/supabase';
+import { loadFeaturedServices, type JsonService } from '../lib/services';
+import { loadContent, type SiteContent } from '../lib/content';
+import heroImage from '../assets/hero-image.jpg';
 
 type HomePageProps = {
   onNavigate: (page: string, serviceSlug?: string) => void;
 };
 
 export default function HomePage({ onNavigate }: HomePageProps) {
-  const [featuredServices, setFeaturedServices] = useState<Service[]>([]);
+  const [featuredServices, setFeaturedServices] = useState<JsonService[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [content, setContent] = useState<SiteContent | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const { data: services } = await supabase
-        .from('services')
-        .select('*')
-        .eq('is_featured', true)
-        .order('order_index');
-
-      const { data: reviews } = await supabase
-        .from('testimonials')
-        .select('*')
-        .eq('is_featured', true)
-        .limit(3);
+      const services = await loadFeaturedServices();
+      let reviews: Testimonial[] | null = null;
+      if (supabase) {
+        const { data } = await supabase
+          .from('testimonials')
+          .select('*')
+          .eq('is_featured', true)
+          .limit(3);
+        reviews = data;
+      }
 
       if (services) setFeaturedServices(services);
       if (reviews) setTestimonials(reviews);
     };
 
     fetchData();
+    loadContent().then(setContent).catch(() => {});
   }, []);
 
   return (
@@ -43,24 +47,25 @@ export default function HomePage({ onNavigate }: HomePageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                Votre Expert en Travaux de <span className="text-[#f9a825]">Bâtiment</span>
+                {(content?.hero.title || 'Votre Expert en Travaux de')}{' '}
+                <span className="text-[#f9a825]">{content?.hero.titleHighlight || 'Bâtiment'}</span>
               </h1>
               <p className="text-xl md:text-2xl mb-8 text-gray-200 leading-relaxed">
-                Plomberie, électricité, revêtements, maçonnerie, peinture et isolation thermique
+                {content?.hero.subtitle || 'Plomberie, électricité, revêtements, maçonnerie, peinture et isolation thermique'}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <button
                   onClick={() => onNavigate('contact')}
                   className="bg-[#f9a825] text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-[#f57c00] transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
                 >
-                  Devis Gratuit
+                  {content?.hero.ctaPrimaryLabel || 'Devis Gratuit'}
                   <ArrowRight size={20} />
                 </button>
                 <button
                   onClick={() => onNavigate('services')}
                   className="bg-white text-[#1e3a5f] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-all shadow-lg"
                 >
-                  Nos Services
+                  {content?.hero.ctaSecondaryLabel || 'Nos Services'}
                 </button>
               </div>
             </div>
@@ -68,7 +73,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             <div className="relative">
               <div className="rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="../public/WhatsApp Image 2025-08-20 à 08.49.21_1e1e9ac6.jpg"
+                  src={content?.hero.image || heroImage}
                   alt="Maxy Travaux"
                   className="w-full h-auto"
                 />
@@ -124,12 +129,30 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group cursor-pointer"
                 onClick={() => onNavigate('service-detail', service.slug)}
               >
-                <div className="h-48 bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8f] flex items-center justify-center">
-                  <div className="text-white text-center p-6">
-                    <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
-                    {service.subtitle && (
-                      <p className="text-gray-200 text-sm">{service.subtitle}</p>
-                    )}
+                <div className="h-48 relative overflow-hidden">
+                  {service.image_url ? (
+                    <img
+                      src={service.image_url}
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="h-full bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8f] flex items-center justify-center">
+                      <div className="text-white text-center p-6">
+                        <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
+                        {service.subtitle && (
+                          <p className="text-gray-200 text-sm">{service.subtitle}</p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                    <div className="text-white text-center p-6">
+                      <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
+                      {service.subtitle && (
+                        <p className="text-gray-200 text-sm">{service.subtitle}</p>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <div className="p-6">

@@ -1,28 +1,22 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
-import { supabase, type Service } from '../lib/supabase';
+import { loadAllServices, type JsonService } from '../lib/services';
 
 type ServicesPageProps = {
   onNavigate: (page: string, serviceSlug?: string) => void;
 };
 
 export default function ServicesPage({ onNavigate }: ServicesPageProps) {
-  const [services, setServices] = useState<Service[]>([]);
-  const [filteredServices, setFilteredServices] = useState<Service[]>([]);
+  const [services, setServices] = useState<JsonService[]>([]);
+  const [filteredServices, setFilteredServices] = useState<JsonService[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     const fetchServices = async () => {
-      const { data } = await supabase
-        .from('services')
-        .select('*')
-        .order('order_index');
-
-      if (data) {
-        setServices(data);
-        setFilteredServices(data);
-      }
+      const data = await loadAllServices();
+      setServices(data);
+      setFilteredServices(data);
     };
 
     fetchServices();
@@ -112,14 +106,32 @@ export default function ServicesPage({ onNavigate }: ServicesPageProps) {
                   className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group cursor-pointer"
                   onClick={() => onNavigate('service-detail', service.slug)}
                 >
-                  <div className="h-48 bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8f] flex items-center justify-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[#f9a825] opacity-0 group-hover:opacity-10 transition-opacity"></div>
-                    <div className="text-white text-center p-6 relative z-10">
-                      <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
-                      {service.subtitle && (
-                        <p className="text-gray-200 text-sm">{service.subtitle}</p>
-                      )}
+                  <div className="h-48 relative overflow-hidden">
+                    {service.image_url ? (
+                      <img
+                        src={service.image_url}
+                        alt={service.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="h-full bg-gradient-to-br from-[#1e3a5f] to-[#2d5a8f] flex items-center justify-center">
+                        <div className="text-white text-center p-6">
+                          <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
+                          {service.subtitle && (
+                            <p className="text-gray-200 text-sm">{service.subtitle}</p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+                      <div className="text-white text-center p-6">
+                        <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
+                        {service.subtitle && (
+                          <p className="text-gray-200 text-sm">{service.subtitle}</p>
+                        )}
+                      </div>
                     </div>
+                    <div className="absolute inset-0 bg-[#f9a825] opacity-0 group-hover:opacity-10 transition-opacity"></div>
                   </div>
                   <div className="p-6">
                     <div className="inline-block px-3 py-1 bg-[#f9a825] bg-opacity-10 text-[#f9a825] text-xs font-semibold rounded-full mb-3">

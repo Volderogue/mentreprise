@@ -1,0 +1,15 @@
+{
+    "hero": {
+        "title": "Votre Expert en Travaux de Bâtiment",
+        "titleHighlight": "Bâtiment",
+        "subtitle": "Plomberie, électricité, revêtements, maçonnerie, peinture et isolation thermique",
+        "ctaPrimaryLabel": "Devis Gratuit",
+        "ctaSecondaryLabel": "Nos Services",
+        "image": "./images/hero-image.jpg"
+    },
+    "about": {
+        "title": "À Propos de MAXY Travaux",
+        "tagline": "Votre partenaire de confiance pour tous vos projets de construction et rénovation",
+        "image": "./images/hero-image.jpg"
+    }
+}

@@ -1,0 +1,134 @@
+{
+    "services": [{
+            "id": "svc-001",
+            "slug": "electricite",
+            "title": "Électricité",
+            "subtitle": "Mise aux normes, installations et dépannage",
+            "description": "Nos électriciens certifiés prennent en charge la création de circuits, la pose de tableaux, la mise aux normes NFC 15-100, l’installation d’éclairages intérieurs et extérieurs ainsi que le diagnostic de sécurité. Nous intervenons en rénovation comme en neuf, avec des matériaux professionnels et un sens aigu de la sécurité.",
+            "short_description": "Circuits, tableaux, éclairage, mise aux normes",
+            "starting_price": 120,
+            "price_unit": "€",
+            "image_url": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=600&fit=crop&crop=center",
+            "category": "Installation",
+            "is_featured": true,
+            "order_index": 1,
+            "features": [
+                { "title": "Sécurité certifiée", "description": "Conforme NFC 15-100", "icon": null, "order_index": 1 },
+                { "title": "Conseil éclairage", "description": "Ambiances et économies d’énergie", "icon": null, "order_index": 2 }
+            ],
+            "process_steps": [
+                { "step_number": 1, "title": "Diagnostic Gratuit", "description": "Contrôle de l’installation" },
+                { "step_number": 2, "title": "Planification", "description": "Devis détaillé et calendrier" },
+                { "step_number": 3, "title": "Réalisation", "description": "Travaux par nos experts" },
+                { "step_number": 4, "title": "Contrôle Qualité", "description": "Tests et mise en service" }
+            ],
+            "testimonials": [
+                { "client_name": "M. Leroy", "client_company": null, "rating": 5, "comment": "Mise aux normes rapide et soignée.", "location": "Boulogne", "date": "2025-08-10", "is_featured": true }
+            ]
+        },
+        {
+            "id": "svc-002",
+            "slug": "plomberie",
+            "title": "Plomberie",
+            "subtitle": "Installation, réparation et rénovation",
+            "description": "Du remplacement de robinetterie aux installations complètes de salles de bain, nous assurons la recherche de fuites, le débouchage, le raccordement d’appareils et la pose de réseaux d’alimentation ou d’évacuation. Service rapide et soigné, adapté à chaque configuration.",
+            "short_description": "Fuites, sanitaires, réseaux, dépannage 7j/7",
+            "starting_price": 80,
+            "price_unit": "€",
+            "image_url": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&h=600&fit=crop&crop=center",
+            "category": "Installation",
+            "is_featured": true,
+            "order_index": 2,
+            "features": [
+                { "title": "Intervention rapide", "description": "Dépannage 7j/7 selon disponibilité", "icon": null, "order_index": 1 },
+                { "title": "Matériel pro", "description": "Réseaux durables et fiables", "icon": null, "order_index": 2 }
+            ],
+            "process_steps": [
+                { "step_number": 1, "title": "Diagnostic Gratuit", "description": "Évaluation de la panne ou du besoin" },
+                { "step_number": 2, "title": "Planification", "description": "Proposition adaptée à votre planning" },
+                { "step_number": 3, "title": "Réalisation", "description": "Installation, réparation ou rénovation" },
+                { "step_number": 4, "title": "Contrôle Qualité", "description": "Vérifications et nettoyage du chantier" }
+            ],
+            "testimonials": [
+                { "client_name": "Mme Bernard", "client_company": null, "rating": 5, "comment": "Fuite réparée dans la journée, parfait !", "location": "Paris 15e", "date": "2025-07-22", "is_featured": true }
+            ]
+        },
+        {
+            "id": "svc-003",
+            "slug": "isolation-thermique",
+            "title": "Isolation Thermique",
+            "subtitle": "Confort et économies d’énergie",
+            "description": "Isolation des combles, murs et planchers avec des matériaux performants (laine minérale, panneaux rigides, solutions biosourcées). Étanchéité à l’air soignée et traitements des ponts thermiques pour réduire durablement vos factures d’énergie.",
+            "short_description": "Combles, murs, planchers, ponts thermiques",
+            "starting_price": 45,
+            "price_unit": "€/m²",
+            "image_url": "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&h=600&fit=crop&crop=center",
+            "category": "Rénovation énergétique",
+            "is_featured": true,
+            "order_index": 3,
+            "features": [
+                { "title": "Performance", "description": "Gains énergétiques mesurables", "icon": null, "order_index": 1 },
+                { "title": "Confort accru", "description": "Température stable toute l’année", "icon": null, "order_index": 2 }
+            ],
+            "process_steps": [
+                { "step_number": 1, "title": "Étude thermique", "description": "Repérage des déperditions" },
+                { "step_number": 2, "title": "Préparation", "description": "Traitement des ponts thermiques" },
+                { "step_number": 3, "title": "Pose", "description": "Mise en œuvre soignée" },
+                { "step_number": 4, "title": "Contrôle", "description": "Vérification des performances" }
+            ],
+            "testimonials": [
+                { "client_name": "Famille O.", "client_company": null, "rating": 5, "comment": "Gain de confort immédiat, belles finitions.", "location": "Versailles", "date": "2025-06-18", "is_featured": false }
+            ]
+        },
+        {
+            "id": "svc-004",
+            "slug": "maconnerie",
+            "title": "Maçonnerie",
+            "subtitle": "Gros œuvre et petits ouvrages",
+            "description": "Ouvertures, reprises en sous-œuvre, dalles, murets, chapes et petits ouvrages béton. Nos maçons travaillent dans les règles de l’art pour garantir solidité, durabilité et finitions propres prêtes à recevoir vos revêtements.",
+            "short_description": "Dalles, ouvertures, chapes, murets",
+            "starting_price": 150,
+            "price_unit": "€",
+            "image_url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=600&fit=crop&crop=center",
+            "category": "Gros œuvre",
+            "is_featured": false,
+            "order_index": 4,
+            "features": [
+                { "title": "Solidité", "description": "Ouvrages durables et conformes DTU", "icon": null, "order_index": 1 },
+                { "title": "Finitions propres", "description": "Supports prêts à être revêtus", "icon": null, "order_index": 2 }
+            ],
+            "process_steps": [
+                { "step_number": 1, "title": "Étude & traçage", "description": "Vérifications structurelles et implantation" },
+                { "step_number": 2, "title": "Mise en œuvre", "description": "Coffrage, ferraillage, coulage / assemblage" },
+                { "step_number": 3, "title": "Cure & séchage", "description": "Respect des temps techniques" },
+                { "step_number": 4, "title": "Finitions", "description": "Surfaces prêtes pour les revêtements" }
+            ],
+            "testimonials": []
+        },
+        {
+            "id": "svc-005",
+            "slug": "revetement-mur-sol",
+            "title": "Revêtement Mur & Sol",
+            "subtitle": "Carrelage, parquet, peinture et finitions",
+            "description": "Pose de carrelage, faïence, parquet stratifié/contrecollé et revêtements souples. Préparation des supports (ratissage, ragréage), finitions précises et conseils sur les choix esthétiques pour un rendu durable et élégant.",
+            "short_description": "Carrelage, parquet, faïence, finitions",
+            "starting_price": 35,
+            "price_unit": "€/m²",
+            "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop&crop=center",
+            "category": "Finition",
+            "is_featured": true,
+            "order_index": 5,
+            "features": [
+                { "title": "Esthétique", "description": "Pose soignée et alignements parfaits", "icon": null, "order_index": 1 },
+                { "title": "Durabilité", "description": "Choix de matériaux adaptés", "icon": null, "order_index": 2 }
+            ],
+            "process_steps": [
+                { "step_number": 1, "title": "Préparation des supports", "description": "Ratissage, ragréage, primaires" },
+                { "step_number": 2, "title": "Pose", "description": "Calepinage, découpes propres, alignements" },
+                { "step_number": 3, "title": "Finitions", "description": "Joints, plinthes, profils et protections" },
+                { "step_number": 4, "title": "Nettoyage & réception", "description": "Nettoyage complet et conseils d’entretien" }
+            ],
+            "testimonials": []
+        }
+    ]
+}

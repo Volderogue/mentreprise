@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle, Star } from 'lucide-react';
-import { supabase, type Service, type ServiceFeature, type ServiceProcessStep, type Testimonial } from '../lib/supabase';
+import {
+  loadServiceBySlug,
+  loadServiceFeatures,
+  loadServiceProcessSteps,
+  loadServiceTestimonials,
+  loadRelatedServices,
+  type JsonService,
+  type JsonServiceFeature,
+  type JsonServiceProcessStep,
+  type JsonTestimonial,
+} from '../lib/services';
 import LeadForm from '../components/LeadForm';
 
 type ServiceDetailPageProps = {
@@ -9,23 +19,18 @@ type ServiceDetailPageProps = {
 };
 
 export default function ServiceDetailPage({ serviceSlug, onNavigate }: ServiceDetailPageProps) {
-  const [service, setService] = useState<Service | null>(null);
-  const [features, setFeatures] = useState<ServiceFeature[]>([]);
-  const [processSteps, setProcessSteps] = useState<ServiceProcessStep[]>([]);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
-  const [relatedServices, setRelatedServices] = useState<Service[]>([]);
+  const [service, setService] = useState<JsonService | null>(null);
+  const [features, setFeatures] = useState<JsonServiceFeature[]>([]);
+  const [processSteps, setProcessSteps] = useState<JsonServiceProcessStep[]>([]);
+  const [testimonials, setTestimonials] = useState<JsonTestimonial[]>([]);
+  const [relatedServices, setRelatedServices] = useState<JsonService[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchServiceData = async () => {
       setLoading(true);
 
-      const { data: serviceData } = await supabase
-        .from('services')
-        .select('*')
-        .eq('slug', serviceSlug)
-        .maybeSingle();
-
+      const serviceData = await loadServiceBySlug(serviceSlug);
       if (!serviceData) {
         setLoading(false);
         return;
@@ -34,33 +39,16 @@ export default function ServiceDetailPage({ serviceSlug, onNavigate }: ServiceDe
       setService(serviceData);
 
       const [featuresRes, stepsRes, testimonialsRes, relatedRes] = await Promise.all([
-        supabase
-          .from('service_features')
-          .select('*')
-          .eq('service_id', serviceData.id)
-          .order('order_index'),
-        supabase
-          .from('service_process_steps')
-          .select('*')
-          .eq('service_id', serviceData.id)
-          .order('step_number'),
-        supabase
-          .from('testimonials')
-          .select('*')
-          .eq('service_id', serviceData.id)
-          .limit(3),
-        supabase
-          .from('services')
-          .select('*')
-          .eq('category', serviceData.category)
-          .neq('id', serviceData.id)
-          .limit(3),
+        loadServiceFeatures(serviceData.id),
+        loadServiceProcessSteps(serviceData.id),
+        loadServiceTestimonials(serviceData.id),
+        loadRelatedServices(serviceData.category, serviceData.id, 3),
       ]);
 
-      if (featuresRes.data) setFeatures(featuresRes.data);
-      if (stepsRes.data) setProcessSteps(stepsRes.data);
-      if (testimonialsRes.data) setTestimonials(testimonialsRes.data);
-      if (relatedRes.data) setRelatedServices(relatedRes.data);
+      setFeatures(featuresRes);
+      setProcessSteps(stepsRes);
+      setTestimonials(testimonialsRes);
+      setRelatedServices(relatedRes);
 
       setLoading(false);
     };
@@ -130,12 +118,22 @@ export default function ServiceDetailPage({ serviceSlug, onNavigate }: ServiceDe
             </div>
             <div className="relative">
               <div className="rounded-2xl overflow-hidden shadow-2xl bg-white bg-opacity-10 backdrop-blur-sm p-8">
-                <div className="aspect-video bg-gradient-to-br from-[#f9a825] to-[#f57c00] rounded-lg flex items-center justify-center">
-                  <div className="text-white text-center">
-                    <div className="text-6xl font-bold mb-2">{service.title.charAt(0)}</div>
-                    <div className="text-xl">{service.title}</div>
+                {service.image_url ? (
+                  <div className="aspect-video rounded-lg overflow-hidden">
+                    <img
+                      src={service.image_url}
+                      alt={service.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </div>
+                ) : (
+                  <div className="aspect-video bg-gradient-to-br from-[#f9a825] to-[#f57c00] rounded-lg flex items-center justify-center">
+                    <div className="text-white text-center">
+                      <div className="text-6xl font-bold mb-2">{service.title.charAt(0)}</div>
+                      <div className="text-xl">{service.title}</div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
