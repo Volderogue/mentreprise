@@ -10,6 +10,170 @@
     "about": {
         "title": "À Propos de MAXY Travaux",
         "tagline": "Votre partenaire de confiance pour tous vos projets de construction et rénovation",
-        "image": "./images/hero-image.jpg"
+        "image": "./images/hero-image.jpg",
+        "history": {
+            "title": "Notre Histoire",
+            "paragraphs": [
+                "MAXY Travaux est une entreprise du bâtiment spécialisée dans la réalisation de travaux de qualité pour les particuliers et les professionnels. Forte d'une expertise reconnue, notre équipe d'artisans qualifiés intervient sur tous types de chantiers.",
+                "Notre mission est de vous accompagner dans tous vos projets, de la simple réparation à la rénovation complète, en passant par les travaux neufs. Nous mettons un point d'honneur à garantir la satisfaction de nos clients à travers un travail soigné, des délais respectés et des tarifs transparents.",
+                "Que ce soit pour de la plomberie, de l'électricité, des revêtements de sols et murs, de la maçonnerie, de la peinture ou de l'isolation thermique, nous disposons des compétences et de l'expérience nécessaires pour mener à bien votre projet."
+            ]
+        },
+        "values": {
+            "title": "Nos Valeurs",
+            "items": [{
+                    "title": "Excellence",
+                    "description": "Nous visons l'excellence dans chaque projet, en utilisant des matériaux de qualité et des techniques professionnelles."
+                },
+                {
+                    "title": "Confiance",
+                    "description": "La transparence et l'honnêteté sont au cœur de notre relation avec nos clients. Devis clairs et sans surprise."
+                },
+                {
+                    "title": "Proximité",
+                    "description": "À l'écoute de vos besoins, nous vous accompagnons personnellement tout au long de votre projet."
+                },
+                {
+                    "title": "Expertise",
+                    "description": "Une équipe d'artisans qualifiés et expérimentés, formés aux dernières techniques du bâtiment."
+                }
+            ]
+        },
+        "whyChooseUs": {
+            "title": "Pourquoi Nous Choisir ?",
+            "items": [{
+                    "number": 1,
+                    "title": "Devis Gratuit et Transparent",
+                    "description": "Nous vous proposons un devis détaillé gratuit, sans engagement, avec des tarifs clairs et compétitifs."
+                },
+                {
+                    "number": 2,
+                    "title": "Artisans Qualifiés",
+                    "description": "Tous nos artisans sont qualifiés, expérimentés et régulièrement formés aux nouvelles techniques."
+                },
+                {
+                    "number": 3,
+                    "title": "Garantie des Travaux",
+                    "description": "Tous nos travaux sont garantis. Nous nous engageons sur la qualité de nos prestations."
+                },
+                {
+                    "number": 4,
+                    "title": "Disponibilité 7j/7",
+                    "description": "Notre équipe est disponible 7 jours sur 7 pour répondre à vos demandes et gérer les urgences."
+                },
+                {
+                    "number": 5,
+                    "title": "Respect des Délais",
+                    "description": "Nous planifions soigneusement chaque chantier pour respecter les délais convenus."
+                },
+                {
+                    "number": 6,
+                    "title": "Nettoyage du Chantier",
+                    "description": "À la fin de chaque intervention, nous nettoyons le chantier et évacuons les gravats."
+                }
+            ]
+        }
+    },
+    "contact": {
+        "title": "Contactez-Nous",
+        "subtitle": "Nous sommes à votre écoute pour tous vos projets de travaux",
+        "info": {
+            "phone": {
+                "title": "Téléphone",
+                "description": "Appelez-nous directement pour une intervention rapide",
+                "number": "+33 7 71 45 37 13",
+                "availability": "Disponible 7j/7"
+            },
+            "email": {
+                "title": "Email",
+                "description": "Envoyez-nous un email pour toute demande d'information",
+                "address": "maxytravaux@gmail.com",
+                "response": "Réponse sous 24h"
+            },
+            "location": {
+                "title": "Zone d'Intervention",
+                "description": "Nous intervenons dans toute l'Île-de-France",
+                "area": "Paris et région parisienne",
+                "note": "Déplacement gratuit"
+            }
+        },
+        "hours": {
+            "title": "Horaires d'Ouverture",
+            "weekdays": "Lundi - Vendredi",
+            "weekdaysHours": "8h00 - 19h00",
+            "weekends": "Samedi - Dimanche",
+            "weekendsHours": "9h00 - 18h00",
+            "emergency": "Service d'urgence disponible 24h/24 pour les interventions urgentes (fuites, pannes électriques, etc.)"
+        },
+        "process": {
+            "title": "Comment Ça Marche ?",
+            "subtitle": "Un processus simple et efficace pour vos travaux",
+            "steps": [{
+                    "number": 1,
+                    "title": "Contact",
+                    "description": "Remplissez le formulaire ou appelez-nous. Nous répondons rapidement à toutes les demandes."
+                },
+                {
+                    "number": 2,
+                    "title": "Devis",
+                    "description": "Nous évaluons votre projet et vous proposons un devis détaillé gratuit sous 48h."
+                },
+                {
+                    "number": 3,
+                    "title": "Réalisation",
+                    "description": "Nos artisans interviennent aux dates convenues et réalisent vos travaux avec soin."
+                }
+            ]
+        }
+    },
+    "home": {
+        "features": {
+            "title": "Pourquoi Choisir MAXY Travaux ?",
+            "subtitle": "Notre engagement pour votre satisfaction",
+            "items": [
+                "Devis gratuit et transparent",
+                "Artisans qualifiés et expérimentés",
+                "Matériaux de qualité professionnelle",
+                "Garantie sur tous nos travaux",
+                "Respect des délais et du budget",
+                "Service client disponible 7j/7"
+            ]
+        },
+        "services": {
+            "title": "Nos Services",
+            "subtitle": "Une gamme complète de services pour tous vos projets de construction et rénovation",
+            "cta": "Voir Tous les Services",
+            "learnMore": "En savoir plus"
+        },
+        "testimonials": {
+            "title": "Avis de Nos Clients",
+            "subtitle": "Ce que disent nos clients satisfaits"
+        },
+        "cta": {
+            "title": "Prêt à Démarrer Votre Projet ?",
+            "subtitle": "Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé",
+            "primaryButton": "Demander un Devis",
+            "secondaryButton": "Appeler Maintenant"
+        },
+        "advantages": [{
+                "title": "Qualité Professionnelle",
+                "description": "Travaux réalisés dans les règles de l'art par des artisans qualifiés"
+            },
+            {
+                "title": "Interventions Rapides",
+                "description": "Disponibilité 7j/7 et respect des délais d'intervention"
+            },
+            {
+                "title": "Clients Satisfaits",
+                "description": "Des centaines de projets réussis et clients satisfaits"
+            }
+        ]
+    },
+    "aboutPage": {
+        "cta": {
+            "title": "Prêt à Commencer Votre Projet ?",
+            "subtitle": "Contactez-nous dès aujourd'hui pour un devis gratuit et personnalisé",
+            "button": "Demander un Devis Gratuit"
+        }
     }
 }

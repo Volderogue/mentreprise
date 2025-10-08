@@ -1,0 +1,232 @@
+{
+    "description": "Exemples de workflows n8n pour l'API MAXY Travaux",
+    "examples": [{
+            "name": "Mettre à jour le titre du hero",
+            "description": "Workflow pour modifier le titre principal du site",
+            "trigger": "webhook",
+            "nodes": [{
+                    "name": "Webhook",
+                    "type": "n8n-nodes-base.webhook",
+                    "parameters": {
+                        "path": "update-hero-title",
+                        "httpMethod": "POST"
+                    }
+                },
+                {
+                    "name": "HTTP Request - Get Content",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "http://localhost:3001/api/content",
+                        "method": "GET",
+                        "headers": {
+                            "x-api-key": "your-secret-api-key"
+                        }
+                    }
+                },
+                {
+                    "name": "Set Hero Title",
+                    "type": "n8n-nodes-base.set",
+                    "parameters": {
+                        "values": {
+                            "string": [{
+                                "name": "hero.title",
+                                "value": "={{ $json.hero.title }}"
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "HTTP Request - Update Content",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "http://localhost:3001/api/content",
+                        "method": "PUT",
+                        "headers": {
+                            "Content-Type": "application/json",
+                            "x-api-key": "your-secret-api-key"
+                        },
+                        "body": "={{ $json }}"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Ajouter un nouveau service",
+            "description": "Workflow pour ajouter un service depuis un formulaire",
+            "trigger": "webhook",
+            "nodes": [{
+                    "name": "Webhook",
+                    "type": "n8n-nodes-base.webhook",
+                    "parameters": {
+                        "path": "add-service",
+                        "httpMethod": "POST"
+                    }
+                },
+                {
+                    "name": "Generate Service ID",
+                    "type": "n8n-nodes-base.function",
+                    "parameters": {
+                        "functionCode": "// Générer un ID unique pour le service\nconst timestamp = Date.now();\nconst random = Math.floor(Math.random() * 1000);\nconst serviceId = `svc-${String(timestamp).slice(-6)}-${random}`;\n\nreturn {\n  json: {\n    ...items[0].json,\n    id: serviceId,\n    slug: items[0].json.title.toLowerCase().replace(/[^a-z0-9]/g, '-'),\n    order_index: 999,\n    is_featured: false,\n    features: [],\n    process_steps: [],\n    testimonials: []\n  }\n};"
+                    }
+                },
+                {
+                    "name": "HTTP Request - Add Service",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "http://localhost:3001/api/services",
+                        "method": "POST",
+                        "headers": {
+                            "Content-Type": "application/json",
+                            "x-api-key": "your-secret-api-key"
+                        },
+                        "body": "={{ $json }}"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Synchroniser les services depuis un CMS",
+            "description": "Workflow pour synchroniser les services depuis un CMS externe",
+            "trigger": "schedule",
+            "nodes": [{
+                    "name": "Schedule Trigger",
+                    "type": "n8n-nodes-base.scheduleTrigger",
+                    "parameters": {
+                        "rule": {
+                            "interval": [{
+                                "field": "hours",
+                                "hoursInterval": 6
+                            }]
+                        }
+                    }
+                },
+                {
+                    "name": "HTTP Request - Get CMS Data",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "https://your-cms.com/api/services",
+                        "method": "GET",
+                        "headers": {
+                            "Authorization": "Bearer your-cms-token"
+                        }
+                    }
+                },
+                {
+                    "name": "Transform Data",
+                    "type": "n8n-nodes-base.function",
+                    "parameters": {
+                        "functionCode": "// Transformer les données du CMS vers le format de l'API\nconst transformedServices = items.map(item => {\n  const service = item.json;\n  return {\n    id: service.id || `svc-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,\n    slug: service.slug || service.title.toLowerCase().replace(/[^a-z0-9]/g, '-'),\n    title: service.title,\n    subtitle: service.subtitle,\n    description: service.description,\n    short_description: service.short_description || service.description.substring(0, 100),\n    starting_price: service.starting_price || 0,\n    price_unit: service.price_unit || '€',\n    image_url: service.image_url,\n    category: service.category || 'Général',\n    is_featured: service.is_featured || false,\n    order_index: service.order_index || 999,\n    features: service.features || [],\n    process_steps: service.process_steps || [],\n    testimonials: service.testimonials || []\n  };\n});\n\nreturn transformedServices.map(service => ({ json: service }));"
+                    }
+                },
+                {
+                    "name": "HTTP Request - Update Services",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "http://localhost:3001/api/services",
+                        "method": "PUT",
+                        "headers": {
+                            "Content-Type": "application/json",
+                            "x-api-key": "your-secret-api-key"
+                        },
+                        "body": "={{ { \"services\": $json } }}"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Mettre à jour les prix des services",
+            "description": "Workflow pour mettre à jour les prix depuis une feuille de calcul",
+            "trigger": "googleSheets",
+            "nodes": [{
+                    "name": "Google Sheets Trigger",
+                    "type": "n8n-nodes-base.googleSheetsTrigger",
+                    "parameters": {
+                        "documentId": "your-google-sheet-id",
+                        "sheetName": "Services",
+                        "triggerOn": "rowAdded"
+                    }
+                },
+                {
+                    "name": "HTTP Request - Get Services",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "http://localhost:3001/api/services",
+                        "method": "GET",
+                        "headers": {
+                            "x-api-key": "your-secret-api-key"
+                        }
+                    }
+                },
+                {
+                    "name": "Update Service Price",
+                    "type": "n8n-nodes-base.function",
+                    "parameters": {
+                        "functionCode": "// Trouver le service correspondant et mettre à jour le prix\nconst sheetData = items[0].json;\nconst servicesData = items[1].json;\n\nconst serviceToUpdate = servicesData.services.find(service => \n  service.slug === sheetData.slug || service.title === sheetData.title\n);\n\nif (serviceToUpdate) {\n  return {\n    json: {\n      serviceId: serviceToUpdate.id,\n      starting_price: parseFloat(sheetData.new_price),\n      price_unit: sheetData.price_unit || '€'\n    }\n  };\n} else {\n  throw new Error(`Service non trouvé: ${sheetData.slug || sheetData.title}`);\n}"
+                    }
+                },
+                {
+                    "name": "HTTP Request - Update Service",
+                    "type": "n8n-nodes-base.httpRequest",
+                    "parameters": {
+                        "url": "=http://localhost:3001/api/services/{{ $json.serviceId }}",
+                        "method": "PUT",
+                        "headers": {
+                            "Content-Type": "application/json",
+                            "x-api-key": "your-secret-api-key"
+                        },
+                        "body": "={{ { \"starting_price\": $json.starting_price, \"price_unit\": $json.price_unit } }}"
+                    }
+                }
+            ]
+        }
+    ],
+    "webhook_examples": [{
+            "name": "Mettre à jour le contenu",
+            "url": "http://localhost:3001/api/content",
+            "method": "PUT",
+            "headers": {
+                "Content-Type": "application/json",
+                "x-api-key": "your-secret-api-key"
+            },
+            "body_example": {
+                "hero": {
+                    "title": "Nouveau titre",
+                    "titleHighlight": "Bâtiment",
+                    "subtitle": "Nouveau sous-titre",
+                    "ctaPrimaryLabel": "Devis Gratuit",
+                    "ctaSecondaryLabel": "Nos Services",
+                    "image": "./images/hero-image.jpg"
+                }
+            }
+        },
+        {
+            "name": "Ajouter un service",
+            "url": "http://localhost:3001/api/services",
+            "method": "POST",
+            "headers": {
+                "Content-Type": "application/json",
+                "x-api-key": "your-secret-api-key"
+            },
+            "body_example": {
+                "slug": "nouveau-service",
+                "title": "Nouveau Service",
+                "subtitle": "Description du service",
+                "description": "Description détaillée du service...",
+                "short_description": "Description courte",
+                "starting_price": 100,
+                "price_unit": "€",
+                "category": "Installation",
+                "is_featured": false,
+                "order_index": 6
+            }
+        }
+    ],
+    "tips": [
+        "Utilisez des webhooks pour déclencher des mises à jour en temps réel",
+        "Configurez des triggers programmés pour synchroniser les données",
+        "Utilisez des fonctions JavaScript pour transformer les données",
+        "Testez toujours vos workflows avec des données de test",
+        "Sauvegardez régulièrement vos fichiers JSON",
+        "Utilisez des clés API différentes pour différents environnements"
+    ]
+}
