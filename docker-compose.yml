@@ -1,0 +1,46 @@
+version: "3.8"
+
+networks:
+  proxy:
+    external: true
+  internal:
+    driver: bridge
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: maxytravaux-web
+    networks:
+      - proxy
+      - internal
+    environment:
+      - VIRTUAL_HOST=site.example.com
+      - LETSENCRYPT_HOST=site.example.com
+      - LETSENCRYPT_EMAIL=you@example.com
+    volumes:
+      - ./public/content.json:/usr/share/nginx/html/content.json:rw
+      - ./public/services.json:/usr/share/nginx/html/services.json:rw
+      - ./uploads:/usr/share/nginx/html/uploads:rw
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: maxytravaux-api
+    networks:
+      - proxy
+      - internal
+    env_file:
+      - ./api/.env
+    environment:
+      - VIRTUAL_HOST=api.example.com
+      - LETSENCRYPT_HOST=api.example.com
+      - LETSENCRYPT_EMAIL=you@example.com
+    volumes:
+      - ./public:/app/public:rw
+      - ./uploads:/app/uploads:rw
+    restart: unless-stopped
+
