@@ -1,134 +1,49 @@
 {
-    "services": [{
-            "id": "svc-001",
-            "slug": "electricite",
-            "title": "Électricité",
-            "subtitle": "Mise aux normes, installations et dépannage",
-            "description": "Nos électriciens certifiés prennent en charge la création de circuits, la pose de tableaux, la mise aux normes NFC 15-100, l’installation d’éclairages intérieurs et extérieurs ainsi que le diagnostic de sécurité. Nous intervenons en rénovation comme en neuf, avec des matériaux professionnels et un sens aigu de la sécurité.",
-            "short_description": "Circuits, tableaux, éclairage, mise aux normes",
-            "starting_price": 120,
-            "price_unit": "€",
-            "image_url": "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=600&fit=crop&crop=center",
-            "category": "Installation",
-            "is_featured": true,
-            "order_index": 1,
-            "features": [
-                { "title": "Sécurité certifiée", "description": "Conforme NFC 15-100", "icon": null, "order_index": 1 },
-                { "title": "Conseil éclairage", "description": "Ambiances et économies d’énergie", "icon": null, "order_index": 2 }
-            ],
-            "process_steps": [
-                { "step_number": 1, "title": "Diagnostic Gratuit", "description": "Contrôle de l’installation" },
-                { "step_number": 2, "title": "Planification", "description": "Devis détaillé et calendrier" },
-                { "step_number": 3, "title": "Réalisation", "description": "Travaux par nos experts" },
-                { "step_number": 4, "title": "Contrôle Qualité", "description": "Tests et mise en service" }
-            ],
-            "testimonials": [
-                { "client_name": "M. Leroy", "client_company": null, "rating": 5, "comment": "Mise aux normes rapide et soignée.", "location": "Boulogne", "date": "2025-08-10", "is_featured": true }
-            ]
-        },
-        {
-            "id": "svc-002",
-            "slug": "plomberie",
-            "title": "Plomberie",
-            "subtitle": "Installation, réparation et rénovation",
-            "description": "Du remplacement de robinetterie aux installations complètes de salles de bain, nous assurons la recherche de fuites, le débouchage, le raccordement d’appareils et la pose de réseaux d’alimentation ou d’évacuation. Service rapide et soigné, adapté à chaque configuration.",
-            "short_description": "Fuites, sanitaires, réseaux, dépannage 7j/7",
-            "starting_price": 80,
-            "price_unit": "€",
-            "image_url": "https://source.unsplash.com/800x600/?plumber,pipes,plumbing",
-            "category": "Installation",
-            "is_featured": true,
-            "order_index": 2,
-            "features": [
-                { "title": "Intervention rapide", "description": "Dépannage 7j/7 selon disponibilité", "icon": null, "order_index": 1 },
-                { "title": "Matériel pro", "description": "Réseaux durables et fiables", "icon": null, "order_index": 2 }
-            ],
-            "process_steps": [
-                { "step_number": 1, "title": "Diagnostic Gratuit", "description": "Évaluation de la panne ou du besoin" },
-                { "step_number": 2, "title": "Planification", "description": "Proposition adaptée à votre planning" },
-                { "step_number": 3, "title": "Réalisation", "description": "Installation, réparation ou rénovation" },
-                { "step_number": 4, "title": "Contrôle Qualité", "description": "Vérifications et nettoyage du chantier" }
-            ],
-            "testimonials": [
-                { "client_name": "Mme Bernard", "client_company": null, "rating": 5, "comment": "Fuite réparée dans la journée, parfait !", "location": "Paris 15e", "date": "2025-07-22", "is_featured": true }
-            ]
-        },
-        {
-            "id": "svc-003",
-            "slug": "isolation-thermique",
-            "title": "Isolation Thermique",
-            "subtitle": "Confort et économies d’énergie",
-            "description": "Isolation des combles, murs et planchers avec des matériaux performants (laine minérale, panneaux rigides, solutions biosourcées). Étanchéité à l’air soignée et traitements des ponts thermiques pour réduire durablement vos factures d’énergie.",
-            "short_description": "Combles, murs, planchers, ponts thermiques",
-            "starting_price": 45,
-            "price_unit": "€/m²",
-            "image_url": "https://source.unsplash.com/800x600/?insulation,fiberglass,attic,rafters",
-            "category": "Rénovation énergétique",
-            "is_featured": true,
-            "order_index": 3,
-            "features": [
-                { "title": "Performance", "description": "Gains énergétiques mesurables", "icon": null, "order_index": 1 },
-                { "title": "Confort accru", "description": "Température stable toute l’année", "icon": null, "order_index": 2 }
-            ],
-            "process_steps": [
-                { "step_number": 1, "title": "Étude thermique", "description": "Repérage des déperditions" },
-                { "step_number": 2, "title": "Préparation", "description": "Traitement des ponts thermiques" },
-                { "step_number": 3, "title": "Pose", "description": "Mise en œuvre soignée" },
-                { "step_number": 4, "title": "Contrôle", "description": "Vérification des performances" }
-            ],
-            "testimonials": [
-                { "client_name": "Famille O.", "client_company": null, "rating": 5, "comment": "Gain de confort immédiat, belles finitions.", "location": "Versailles", "date": "2025-06-18", "is_featured": false }
-            ]
-        },
-        {
-            "id": "svc-004",
-            "slug": "maconnerie",
-            "title": "Maçonnerie",
-            "subtitle": "Gros œuvre et petits ouvrages",
-            "description": "Ouvertures, reprises en sous-œuvre, dalles, murets, chapes et petits ouvrages béton. Nos maçons travaillent dans les règles de l’art pour garantir solidité, durabilité et finitions propres prêtes à recevoir vos revêtements.",
-            "short_description": "Dalles, ouvertures, chapes, murets",
-            "starting_price": 150,
-            "price_unit": "€",
-            "image_url": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&h=600&fit=crop&crop=center",
-            "category": "Gros œuvre",
-            "is_featured": false,
-            "order_index": 4,
-            "features": [
-                { "title": "Solidité", "description": "Ouvrages durables et conformes DTU", "icon": null, "order_index": 1 },
-                { "title": "Finitions propres", "description": "Supports prêts à être revêtus", "icon": null, "order_index": 2 }
-            ],
-            "process_steps": [
-                { "step_number": 1, "title": "Étude & traçage", "description": "Vérifications structurelles et implantation" },
-                { "step_number": 2, "title": "Mise en œuvre", "description": "Coffrage, ferraillage, coulage / assemblage" },
-                { "step_number": 3, "title": "Cure & séchage", "description": "Respect des temps techniques" },
-                { "step_number": 4, "title": "Finitions", "description": "Surfaces prêtes pour les revêtements" }
-            ],
-            "testimonials": []
-        },
-        {
-            "id": "svc-005",
-            "slug": "revetement-mur-sol",
-            "title": "Revêtement Mur & Sol",
-            "subtitle": "Carrelage, parquet, peinture et finitions",
-            "description": "Pose de carrelage, faïence, parquet stratifié/contrecollé et revêtements souples. Préparation des supports (ratissage, ragréage), finitions précises et conseils sur les choix esthétiques pour un rendu durable et élégant.",
-            "short_description": "Carrelage, parquet, faïence, finitions",
-            "starting_price": 35,
-            "price_unit": "€/m²",
-            "image_url": "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=600&fit=crop&crop=center",
-            "category": "Finition",
-            "is_featured": true,
-            "order_index": 5,
-            "features": [
-                { "title": "Esthétique", "description": "Pose soignée et alignements parfaits", "icon": null, "order_index": 1 },
-                { "title": "Durabilité", "description": "Choix de matériaux adaptés", "icon": null, "order_index": 2 }
-            ],
-            "process_steps": [
-                { "step_number": 1, "title": "Préparation des supports", "description": "Ratissage, ragréage, primaires" },
-                { "step_number": 2, "title": "Pose", "description": "Calepinage, découpes propres, alignements" },
-                { "step_number": 3, "title": "Finitions", "description": "Joints, plinthes, profils et protections" },
-                { "step_number": 4, "title": "Nettoyage & réception", "description": "Nettoyage complet et conseils d’entretien" }
-            ],
-            "testimonials": []
-        }
-    ]
+  "services": [
+    {
+      "id": "prod-cont-tiare",
+      "slug": "conteneur-tiare",
+      "title": "Conteneur Préfabriqué TIARE",
+      "subtitle": "Conteneur personnalisable – structure acier, panneaux 75mm",
+      "description": "Conteneur préfabriqué en ossature acier galvanisé 3.2mm, panneaux sandwich laine de roche 75mm, toiture étanche, porte aluminium 900×2200mm, fenêtres coulissantes 1200×1150mm, électricité 16A. Sol en fibro 20mm avec revêtement parquet vinyle imitation bois.",
+      "short_description": "Isolation thermique/phonique, montage/démontage facile, options clim.",
+      "starting_price": 2100000,
+      "price_unit": " XPF TTC",
+      "image_url": null,
+      "category": "Conteneurs préfabriqués",
+      "is_featured": true,
+      "order_index": 1,
+      "features": [
+        { "title": "Acier galvanisé 3.2mm anticorrosion", "description": null, "icon": null, "order_index": 1 },
+        { "title": "Panneaux laine de roche 75mm", "description": null, "icon": null, "order_index": 2 },
+        { "title": "Système électrique complet 16A", "description": null, "icon": null, "order_index": 3 }
+      ]
+    },
+    {
+      "id": "prod-cont-fara",
+      "slug": "conteneur-fara",
+      "title": "Conteneur Préfabriqué FARA",
+      "subtitle": "Conteneur compact – panneaux 50mm, options clim",
+      "description": "Conteneur préfabriqué en acier galvanisé 3.2mm, panneaux sandwich 50mm, toiture isolée, gouttières, porte aluminium et fenêtres coulissantes. Système électrique 16A, options climatisation.",
+      "short_description": "Solution économique et robuste pour bureau ou logement.",
+      "starting_price": 1350000,
+      "price_unit": " XPF TTC",
+      "image_url": null,
+      "category": "Conteneurs préfabriqués",
+      "is_featured": true,
+      "order_index": 2
+    },
+
+    { "id": "prod-light-m4", "slug": "mini-spot-solaire-m4", "title": "Mini Spot Solaire", "subtitle": "1000 lm, détecteur optionnel, IP54", "description": "Spot solaire compact pour façades et allées. LED 4000K, avec ou sans détecteur de mouvement.", "short_description": "Mini spot 1000 lm 4000K IP54", "starting_price": 2490, "price_unit": " XPF TTC", "image_url": null, "category": "Luminaires solaires", "is_featured": false, "order_index": 10 },
+    { "id": "prod-light-m9", "slug": "cube-solaire-jardin-m9", "title": "Cube Solaire de Jardin", "subtitle": "1000 lm 4000K, IP54", "description": "Borne lumineuse solaire cubique pour jardins et allées.", "short_description": "Cube lumineux 1000 lm 4000K IP54", "starting_price": 3990, "price_unit": " XPF TTC", "image_url": null, "category": "Luminaires solaires", "is_featured": true, "order_index": 11 },
+    { "id": "prod-light-m12", "slug": "sylver-cup-solar-light-m12", "title": "Sylver Cup Solar Light", "subtitle": "3000 lm 4000K, IP65, détecteur", "description": "Borne solaire puissante pour parcs et lotissements.", "short_description": "Borne 3000 lm 4000K IP65", "starting_price": 8990, "price_unit": " XPF TTC", "image_url": null, "category": "Luminaires solaires", "is_featured": true, "order_index": 12 },
+    { "id": "prod-light-j4", "slug": "projecteur-solaire-j4", "title": "Projecteur Solaire", "subtitle": "6000 lm 4000K, télécommande, IP65", "description": "Projecteur solaire haute puissance avec télécommande.", "short_description": "Projecteur solaire 6000 lm IP65", "starting_price": 13500, "price_unit": " XPF TTC", "image_url": null, "category": "Luminaires solaires", "is_featured": true, "order_index": 13 },
+    { "id": "prod-light-l2", "slug": "park-street-light-l2", "title": "Park Street Light", "subtitle": "3000 lm + télécommande, IP65", "description": "Luminaire solaire de rue pour parcs, livré avec télécommande.", "short_description": "Street light 3000 lm IP65", "starting_price": 39990, "price_unit": " XPF TTC", "image_url": null, "category": "Luminaires solaires", "is_featured": true, "order_index": 14 },
+
+    { "id": "prod-mat-to-upvc", "slug": "toles-ondulees-upvc", "title": "Tôles Ondulées UPVC", "subtitle": "Blanc, anti-UV/Chaleur/Bruit", "description": "Feuilles UPVC 5800×1130×3mm avec revêtement anti chaleur et anti UV, durabilité 25–30 ans.", "short_description": "Tôles UPVC 5800×1130×3mm", "starting_price": 10000, "price_unit": " XPF TTC/UNITE", "image_url": null, "category": "Divers produits de construction", "is_featured": false, "order_index": 30 },
+    { "id": "prod-mat-bv-o1", "slug": "bardage-bois-exterieur", "title": "Bardage imitation bois EXTÉRIEUR", "subtitle": "Chêne, 2500×219×26mm", "description": "Lames de bardage imitation bois pour extérieur, résistantes UV, étanches et durables.", "short_description": "Lames extérieures 2500×219×26mm", "starting_price": 4500, "price_unit": " XPF TTC", "image_url": null, "category": "Divers produits de construction", "is_featured": false, "order_index": 31 },
+    { "id": "prod-mat-cm-10", "slug": "bardage-lames-interieur", "title": "Bardage lames imitation bois INTÉRIEUR", "subtitle": "2500×159×13.5mm", "description": "Lames intérieures imitation bois, anti‑UV, 100% waterproof, durables.", "short_description": "Lames intérieures 2500×159×13.5mm", "starting_price": 3500, "price_unit": " XPF TTC", "image_url": null, "category": "Divers produits de construction", "is_featured": false, "order_index": 32 },
+    { "id": "prod-mat-cm-11", "slug": "bardage-plaque-interieur", "title": "Bardage plaque imitation bois INTÉRIEUR", "subtitle": "2900×1200×5mm", "description": "Plaques intérieures résistantes aux rayures, 100% waterproof.", "short_description": "Plaques 2900×1200×5mm", "starting_price": 8900, "price_unit": " XPF TTC", "image_url": null, "category": "Divers produits de construction", "is_featured": false, "order_index": 33 },
+    { "id": "prod-mat-co-03d", "slug": "lames-deck-composite", "title": "Lames de DECK en composite", "subtitle": "5400×138×23mm – couleur Merbau", "description": "Lames de deck composites robustes, résistantes à l’eau et aux UV.", "short_description": "Deck composite 5400×138×23mm", "starting_price": 8990, "price_unit": " XPF TTC", "image_url": null, "category": "Divers produits de construction", "is_featured": false, "order_index": 34 }
+  ]
 }

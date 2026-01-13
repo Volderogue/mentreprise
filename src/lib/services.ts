@@ -81,7 +81,7 @@ export type ServicesData = {
   testimonials?: JsonTestimonial[];
 };
 
-const SERVICES_URL = '/maxytravaux/services.json';
+const SERVICES_URL = '/services.json';
 
 export async function loadServicesData(): Promise<ServicesData> {
   const response = await fetch(SERVICES_URL, { cache: 'no-cache' });

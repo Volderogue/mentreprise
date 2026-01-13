@@ -2,6 +2,7 @@ const express = require('express');
 const fs = require('fs').promises;
 const path = require('path');
 const cors = require('cors');
+const crypto = require('crypto');
 require('dotenv').config();
 
 const app = express();
@@ -149,6 +150,85 @@ app.delete('/api/services/:id', authenticate, async(req, res) => {
     }
 });
 
+// Route pour les leads (formulaire de contact)
+app.post('/api/leads', async(req, res) => {
+    try {
+        const leadData = req.body;
+
+        // Validation basique
+        if (!leadData.email || !leadData.phone) {
+            return res.status(400).json({ error: 'Email et téléphone requis' });
+        }
+
+        if (!leadData.first_name || !leadData.last_name) {
+            return res.status(400).json({ error: 'Nom et prénom requis' });
+        }
+
+        // Métadonnées du site (multi-tenant)
+        const siteMeta = {
+            site_id: process.env.SITE_ID || (req.headers.host || '').split(':')[0],
+            site_name: process.env.SITE_NAME || 'M.Entreprise',
+            site_email: process.env.SITE_EMAIL || 'import.mentreprise@gmail.com',
+            notify_email: process.env.NOTIFY_EMAIL || process.env.SITE_EMAIL || 'import.mentreprise@gmail.com',
+        };
+
+        // Enrichir les données
+        const enrichedLead = {
+            ...leadData,
+            ...siteMeta,
+            submitted_at: new Date().toISOString(),
+            source: 'website',
+            ip_address: req.ip || req.connection.remoteAddress,
+        };
+
+        // Envoyer à n8n
+        const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL;
+
+        if (!N8N_WEBHOOK_URL) {
+            console.error('❌ N8N_WEBHOOK_URL non configurée');
+            return res.status(500).json({ error: 'Configuration serveur invalide' });
+        }
+
+        console.log('🔄 Envoi vers n8n:', N8N_WEBHOOK_URL);
+        console.log('🏷️  Site:', siteMeta);
+
+        const bodyString = JSON.stringify(enrichedLead);
+        let signature = '';
+        if (process.env.WEBHOOK_SECRET) {
+            signature = crypto.createHmac('sha256', process.env.WEBHOOK_SECRET)
+                .update(bodyString)
+                .digest('hex');
+        }
+
+        const headers = {
+            'Content-Type': 'application/json',
+            'X-Site-Id': siteMeta.site_id,
+        };
+        if (signature) headers['X-Signature'] = signature;
+
+        const response = await fetch(N8N_WEBHOOK_URL, {
+            method: 'POST',
+            headers,
+            body: bodyString,
+        });
+
+        console.log('📥 Réponse n8n:', response.status, response.statusText);
+
+        if (!response.ok) {
+            const responseBody = await response.text();
+            console.error('❌ Erreur n8n:', response.status, response.statusText);
+            console.error('❌ Body:', responseBody);
+            throw new Error('Erreur lors de l\'envoi à n8n');
+        }
+
+        console.log('✅ Lead envoyé à n8n:', leadData.email);
+        res.json({ success: true, message: 'Votre demande a été envoyée avec succès' });
+    } catch (error) {
+        console.error('❌ Erreur lead:', error);
+        res.status(500).json({ error: 'Erreur lors de l\'envoi de votre demande' });
+    }
+});
+
 // Route de santé
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', timestamp: new Date().toISOString() });
@@ -170,6 +250,8 @@ app.listen(PORT, () => {
     console.log(`   PUT  /api/services/:id - Mettre à jour un service`);
     console.log(`   POST /api/services - Ajouter un service`);
     console.log(`   DELETE /api/services/:id - Supprimer un service`);
+    console.log(`   POST /api/leads - Envoyer un lead (formulaire)`);
     console.log(`   GET  /api/health - Vérifier l'état de l'API`);
     console.log(`\n🔑 N'oubliez pas de configurer votre clé API dans le header 'x-api-key'`);
+    console.log(`📧 Webhook n8n configuré: ${process.env.N8N_WEBHOOK_URL ? '✅' : '❌'}`);
 });

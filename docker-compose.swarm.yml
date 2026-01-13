@@ -1,0 +1,130 @@
+version: "3.8"
+
+networks:
+  web:
+    driver: overlay
+    attachable: true
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    deploy:
+      replicas: 2
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        monitor: 30s
+        max_failure_ratio: 0.3
+      rollback_config:
+        parallelism: 1
+        delay: 0s
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      placement:
+        constraints:
+          - node.role == worker
+        preferences:
+          - spread: node.labels.zone
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.mentreprise-web.rule=Host(`mentreprise.com`) || Host(`www.mentreprise.com`)"
+        - "traefik.http.routers.mentreprise-web.entrypoints=websecure"
+        - "traefik.http.routers.mentreprise-web.tls.certresolver=letsencrypt"
+        - "traefik.http.routers.mentreprise-web.middlewares=mentreprise-redirect"
+        - "traefik.http.middlewares.mentreprise-redirect.redirectregex.regex=^https://www\\.mentreprise\\.com/(.*)"
+        - "traefik.http.middlewares.mentreprise-redirect.redirectregex.replacement=https://mentreprise.com/$${1}"
+        - "traefik.http.middlewares.mentreprise-redirect.redirectregex.permanent=true"
+        - "traefik.http.services.mentreprise-web.loadbalancer.server.port=80"
+        - "traefik.docker.network=web"
+    networks:
+      - web
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - mentreprise_content:/usr/share/nginx/html/content.json:rw
+      - mentreprise_services:/usr/share/nginx/html/services.json:rw
+      - mentreprise_uploads:/usr/share/nginx/html/uploads:rw
+      - nginx_logs:/var/log/nginx
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        monitor: 30s
+        max_failure_ratio: 0.3
+      rollback_config:
+        parallelism: 1
+        delay: 0s
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+      placement:
+        constraints:
+          - node.role == worker
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.mentreprise-api.rule=Host(`api.mentreprise.com`)"
+        - "traefik.http.routers.mentreprise-api.entrypoints=websecure"
+        - "traefik.http.routers.mentreprise-api.tls.certresolver=letsencrypt"
+        - "traefik.http.services.mentreprise-api.loadbalancer.server.port=3001"
+        - "traefik.docker.network=web"
+    networks:
+      - web
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - mentreprise_uploads:/app/uploads:rw
+      - mentreprise_public:/app/public:rw
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3001/health || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  mentreprise_content:
+    driver: local
+  mentreprise_services:
+    driver: local
+  mentreprise_uploads:
+    driver: local
+  mentreprise_public:
+    driver: local
+  nginx_logs:
+    driver: local
+

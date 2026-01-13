@@ -1,9 +1,24 @@
 FROM node:18-alpine
+
+# Installer wget pour les healthchecks (compatible avec Docker Swarm)
+RUN apk add --no-cache wget
+
 WORKDIR /app
+
+# Installer les dépendances
 COPY api/package*.json ./api/
 RUN cd api && npm ci --only=production
-COPY api ./api
-WORKDIR /app/api
-EXPOSE 3001
-CMD ["node", "server.js"]
 
+# Copier le code source
+COPY api ./api
+
+# Copier et rendre exécutable le script d'entrypoint
+COPY api/entrypoint.sh /app/api/entrypoint.sh
+RUN chmod +x /app/api/entrypoint.sh
+
+WORKDIR /app/api
+
+EXPOSE 3001
+
+# Utiliser l'entrypoint au lieu de CMD direct
+ENTRYPOINT ["/app/api/entrypoint.sh"]
